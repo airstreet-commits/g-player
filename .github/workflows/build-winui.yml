@@ -1,0 +1,12 @@
+name: build-winui
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet publish gplayer-winui-skeleton/GPlayerWinUI/GPlayerWinUI.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained -o publish
+      - uses: actions/upload-artifact@v4
+        with: { name: G-Player-winui, path: publish }
