@@ -8,5 +8,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.0.x' }
       - run: dotnet publish gplayer-winui-skeleton/GPlayerWinUI/GPlayerWinUI.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained -o publish
+      - name: Verify resources.pri in publish output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path publish/resources.pri)) { throw 'publish/resources.pri missing - app would crash on startup' }
+          Get-ChildItem publish/resources.pri | Format-List Name,Length
       - uses: actions/upload-artifact@v4
         with: { name: G-Player-winui, path: publish }
