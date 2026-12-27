@@ -1,0 +1,52 @@
+<Window x:Class="GPlayerWinUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vlc="using:LibVLCSharp.Platforms.Windows">
+  <Window.SystemBackdrop><DesktopAcrylicBackdrop/></Window.SystemBackdrop>
+  <Grid Background="#FF101418">
+    <vlc:VideoView x:Name="VideoView" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+    <!-- 播放列表：左侧面板，顶部六按钮依次 显示模式/排序/筛选/无痕模式/自动播放模式/随机播放，均带提示 -->
+    <Border x:Name="PlaylistPanel" HorizontalAlignment="Left" VerticalAlignment="Stretch"
+            Width="360" Margin="14,48,0,96" CornerRadius="14" Visibility="Collapsed"
+            Background="#66000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+      <Grid Margin="14,12">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button x:Name="BtnDisplayMode" Content="▦" ToolTipService.ToolTip="显示模式" Click="OnDisplayMode"/>
+          <Button x:Name="BtnSort" Content="⇅" ToolTipService.ToolTip="排序" Click="OnSort"/>
+          <Button x:Name="BtnFilter" Content="⧩" ToolTipService.ToolTip="筛选" Click="OnFilter"/>
+          <Button x:Name="BtnIncognito" Content="◐" ToolTipService.ToolTip="无痕模式" Click="OnIncognito"/>
+          <Button x:Name="BtnAutoplay" Content="↻" ToolTipService.ToolTip="自动播放模式" Click="OnAutoplay"/>
+          <Button x:Name="BtnShuffle" Content="⇄" ToolTipService.ToolTip="随机播放" Click="OnShuffle"/>
+        </StackPanel>
+        <TextBox x:Name="PlaylistSearch" Grid.Row="1" Margin="0,10,0,8" Visibility="Collapsed"
+                 PlaceholderText="搜索播放列表"/>
+        <ListView x:Name="PlaylistList" Grid.Row="2"/>
+      </Grid>
+    </Border>
+
+    <!-- 设置：选择框体上下对齐、等高同宽网格排列 -->
+    <Border x:Name="SettingsPanel" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Width="460" Margin="0,48,14,0" CornerRadius="14" Visibility="Collapsed"
+            Background="#66000000" BorderBrush="#33FFFFFF" BorderThickness="1">
+      <StackPanel Margin="20,16" Spacing="10">
+        <TextBlock Text="屏幕宽高比" Foreground="White" FontSize="13"/>
+        <!-- 等宽等高：6 列 UniformGrid，行高固定 32，上下左右对齐 -->
+        <ItemsControl x:Name="AspectOptions">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal" ItemWidth="66" ItemHeight="36"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <TextBlock Text="色彩均衡器" Foreground="White" FontSize="13"/>
+        <Grid x:Name="EqGrid" RowSpacing="8" ColumnSpacing="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="52"/><ColumnDefinition Width="*"/><ColumnDefinition Width="44"/>
+          </Grid.ColumnDefinitions>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
