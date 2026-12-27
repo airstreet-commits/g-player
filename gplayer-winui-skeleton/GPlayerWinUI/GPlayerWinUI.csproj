@@ -16,7 +16,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>G-Player</AssemblyName>
     <Version>2.0.0</Version>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
   </PropertyGroup>
+  <Target Name="CopyResourcesPriToPublish" AfterTargets="Publish">
+    <Error Condition="!Exists('$(TargetDir)resources.pri')" Text="resources.pri not found in $(TargetDir); WinUI unpackaged app cannot start without it." />
+    <Copy SourceFiles="$(TargetDir)resources.pri" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Copied resources.pri to publish dir: $(PublishDir)" />
+  </Target>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7175" />
